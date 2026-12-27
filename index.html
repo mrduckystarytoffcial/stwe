@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STENO HOSTS — Cloud Storage (PKR), VPS, RDP &amp; Cloud PS5 Hosting</title>
+  <meta name="description" content="STENO HOSTS provides localized PKR Cloud Storage (Google One, iCloud+, Microsoft 365), NVMe VPS Hosting, Windows RDP, and Cloud PS5 gaming servers with global status monitoring and Paymento crypto checkout." />
+  <meta name="keywords" content="STENO HOSTS, PKR cloud storage, VPS hosting Pakistan, Windows RDP PKR, Cloud PS5 hosting, crypto hosting paymento" />
+  <meta property="og:title" content="STENO HOSTS — Global Cloud, VPS, RDP &amp; Cloud PS5 Hosting" />
+  <meta property="og:description" content="Localized PKR &amp; USD plans for Cloud Storage, NVMe VPS, RDP, and Cloud PS5 with instant crypto checkout." />
+  <meta property="og:type" content="website" />
+  <meta name="geo.region" content="PK" />
+  <meta name="geo.placename" content="Pakistan" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebHostingService",
+    "name": "STENO HOSTS",
+    "description": "Localized PKR and global USD hosting provider offering Cloud Storage, VPS Hosting, Windows RDP, and Cloud PS5.",
+    "areaServed": ["PK", "Worldwide"],
+    "currenciesAccepted": "PKR, USD, Crypto"
+  }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+  <header class="border-b border-slate-800 bg-slate-950/90 sticky top-0 z-40 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="w-9 h-9 rounded-lg bg-indigo-600 flex items-center justify-center font-bold text-white">S</span>
+        <span class="text-xl font-bold tracking-tight">STENO <span class="text-indigo-400">HOSTS</span></span>
+      </div>
+      <nav class="flex flex-wrap items-center gap-4 text-sm font-medium">
+        <button onclick="showSection('plans')" class="hover:text-indigo-400">Plans</button>
+        <button onclick="showSection('status')" class="hover:text-indigo-400">Global Status</button>
+        <button onclick="showSection('developers')" class="hover:text-indigo-400">Team</button>
+        <button onclick="showSection('admin')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700">Admin Panel</button>
+        <button id="currencyBtn" onclick="toggleCurrency()" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold">PKR</button>
+        <a id="discordNavLink" href="https://discord.com" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-500 text-white font-semibold">Discord</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-10 flex-1 w-full">
+    <section class="text-center max-w-3xl mx-auto mb-12">
+      <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 mb-4">
+        Active Daily Users: <span id="dailyUsersDisplay">1,240</span>
+      </span>
+      <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">Fast, Localized Hosting Built for Pakistan &amp; Worldwide</h1>
+      <p class="text-slate-400 text-lg">Cloud Storage (PKR), NVMe VPS Hosting, Windows RDP, and Cloud PS5 servers — secured with Paymento crypto checkout.</p>
+    </section>
+
+    <section id="section-plans">
+      <div class="flex flex-wrap gap-2 justify-center mb-8">
+        <button onclick="setCategory('all')" class="cat-btn px-4 py-2 rounded-lg bg-indigo-600 text-sm font-medium" data-cat="all">All</button>
+        <button onclick="setCategory('cloud')" class="cat-btn px-4 py-2 rounded-lg bg-slate-800 text-sm font-medium" data-cat="cloud">Cloud Storage</button>
+        <button onclick="setCategory('vps')" class="cat-btn px-4 py-2 rounded-lg bg-slate-800 text-sm font-medium" data-cat="vps">VPS Hosting</button>
+        <button onclick="setCategory('rdp')" class="cat-btn px-4 py-2 rounded-lg bg-slate-800 text-sm font-medium" data-cat="rdp">Windows RDP</button>
+        <button onclick="setCategory('ps5')" class="cat-btn px-4 py-2 rounded-lg bg-slate-800 text-sm font-medium" data-cat="ps5">Cloud PS5</button>
+      </div>
+      <div id="plansGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <section id="section-status" class="hidden">
+      <h2 class="text-2xl font-bold mb-6">Global Infrastructure Status</h2>
+      <div id="statusGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <section id="section-developers" class="hidden">
+      <h2 class="text-2xl font-bold mb-6">Developers &amp; Engineering Team</h2>
+      <div id="developersGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4"></div>
+    </section>
+
+    <section id="section-admin" class="hidden space-y-8">
+      <h2 class="text-2xl font-bold">STENO HOSTS Admin Panel</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-3">
+          <h3 class="font-semibold text-lg">Site Settings</h3>
+          <label class="block text-sm text-slate-400">Discord Invite URL</label>
+          <input id="adminDiscord" type="text" class="w-full px-3 py-2 rounded bg-slate-950 border border-slate-700" />
+          <label class="block text-sm text-slate-400">Daily Active Users</label>
+          <input id="adminDailyUsers" type="number" class="w-full px-3 py-2 rounded bg-slate-950 border border-slate-700" />
+          <button onclick="saveSiteSettings()" class="px-4 py-2 rounded bg-indigo-600 hover:bg-indigo-500 text-sm font-semibold">Save Settings</button>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-3">
+          <h3 class="font-semibold text-lg">Add Plan</h3>
+          <input id="planName" placeholder="Plan Name" class="w-full px-3 py-2 rounded bg-slate-950 border border-slate-700" />
+          <select id="planCat" class="w-full px-3 py-2 rounded bg-slate-950 border border-slate-700">
+            <option value="cloud">Cloud Storage</option>
+            <option value="vps">VPS Hosting</option>
+            <option value="rdp">Windows RDP</option>
+            <option value="ps5">Cloud PS5</option>
+          </select>
+          <input id="planSpec" placeholder="Specs (e.g. 4 vCPU, 80 GB NVMe)" class="w-full px-3 py-2 rounded bg-slate-950 border border-slate-700" />
+          <div class="grid grid-cols-2 gap-2">
+            <input id="planPkr" type="number" placeholder="Price PKR" class="w-full px-3 py-2 rounded bg-slate-950 border border-slate-700" />
+            <input id="planUsd" type="number" placeholder="Price USD" class="w-full px-3 py-2 rounded bg-slate-950 border border-slate-700" />
+          </div>
+          <button onclick="addPlan()" class="px-4 py-2 rounded bg-emerald-600 hover:bg-emerald-500 text-sm font-semibold">Add Plan</button>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-3">
+          <h3 class="font-semibold text-lg">Coupons</h3>
+          <input id="couponCode" placeholder="Code (e.g. STENO10)" class="w-full px-3 py-2 rounded bg-slate-950 border border-slate-700" />
+          <input id="couponDiscount" type="number" placeholder="Discount %" class="w-full px-3 py-2 rounded bg-slate-950 border border-slate-700" />
+          <div class="grid grid-cols-2 gap-2">
+            <input id="couponStart" type="date" class="w-full px-3 py-2 rounded bg-slate-950 border border-slate-700" />
+            <input id="couponEnd" type="date" class="w-full px-3 py-2 rounded bg-slate-950 border border-slate-700" />
+          </div>
+          <button onclick="addCoupon()" class="px-4 py-2 rounded bg-indigo-600 hover:bg-indigo-500 text-sm font-semibold">Add Coupon</button>
+          <div id="adminCouponsList" class="space-y-2 text-sm pt-2"></div>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-3">
+          <h3 class="font-semibold text-lg">Regions &amp; Payment Methods</h3>
+          <div class="flex gap-2">
+            <input id="regionInput" placeholder="Add Region (e.g. Karachi, PK)" class="flex-1 px-3 py-2 rounded bg-slate-950 border border-slate-700" />
+            <button onclick="addRegion()" class="px-3 py-2 rounded bg-indigo-600 text-sm font-semibold">Add</button>
+          </div>
+          <div id="adminRegionsList" class="flex flex-wrap gap-2 text-xs"></div>
+          <div class="flex gap-2 pt-2">
+            <input id="payMethodInput" placeholder="Add Payment Method" class="flex-1 px-3 py-2 rounded bg-slate-950 border border-slate-700" />
+            <button onclick="addPaymentMethod()" class="px-3 py-2 rounded bg-indigo-600 text-sm font-semibold">Add</button>
+          </div>
+          <div id="adminPayMethodsList" class="flex flex-wrap gap-2 text-xs"></div>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-3 md:col-span-2">
+          <h3 class="font-semibold text-lg">Developers</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input id="devName" placeholder="Name" class="px-3 py-2 rounded bg-slate-950 border border-slate-700" />
+            <input id="devRole" placeholder="Role" class="px-3 py-2 rounded bg-slate-950 border border-slate-700" />
+            <button onclick="addDeveloper()" class="px-4 py-2 rounded bg-emerald-600 hover:bg-emerald-500 text-sm font-semibold">Add Developer</button>
+          </div>
+          <div id="adminDevsList" class="flex flex-wrap gap-2 text-sm pt-2"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="checkoutModal" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center p-4 z-50">
+    <div class="bg-slate-900 border border-slate-700 rounded-xl max-w-md w-full p-6 space-y-4">
+      <div class="flex justify-between items-center">
+        <h3 class="text-lg font-bold">Checkout — <span id="checkoutPlanName"></span></h3>
+        <button onclick="closeCheckout()" class="text-slate-400 hover:text-white">&times;</button>
+      </div>
+      <div class="text-sm text-slate-300">Total: <span id="checkoutPrice" class="font-bold text-indigo-400"></span></div>
+      <div class="flex gap-2">
+        <input id="checkoutCoupon" placeholder="Coupon code" class="flex-1 px-3 py-2 rounded bg-slate-950 border border-slate-700 text-sm" />
+        <button onclick="applyCoupon()" class="px-3 py-2 rounded bg-slate-800 border border-slate-700 text-sm">Apply</button>
+      </div>
+      <div id="checkoutMsg" class="text-xs text-emerald-400"></div>
+      <button onclick="payWithPaymento()" class="w-full py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 font-semibold">Pay with Crypto (Paymento)</button>
+    </div>
+  </div>
+
+  <footer class="border-t border-slate-800 py-6 text-center text-sm text-slate-500">
+    &copy; 2026 STENO HOSTS. All rights reserved.
+  </footer>
+
+  <script>
+    const DEFAULT_STATE = {
+      currency: 'PKR',
+      category: 'all',
+      discord: 'https://discord.com',
+      dailyUsers: 1240,
+      regions: ['Karachi, PK', 'Lahore, PK', 'Singapore', 'Frankfurt, DE', 'Virginia, US'],
+      paymentMethods: ['Paymento Crypto', 'JazzCash', 'EasyPaisa', 'Bank Transfer'],
+      developers: [
+        { id: 1, name: 'STENO Lead', role: 'Infrastructure & DevOps' },
+        { id: 2, name: 'Cloud Eng', role: 'Backend & API' }
+      ],
+      coupons: [
+        { code: 'STENO10', discount: 10, active: true, start: '2026-01-01', end: '2027-12-31' }
+      ],
+      plans: [
+        { id: 1, cat: 'cloud', name: 'Google One 30 GB', spec: '30 GB Cloud Storage', pkr: 189, usd: 1 },
+        { id: 2, cat: 'cloud', name: 'Google One 100 GB', spec: '100 GB Cloud Storage', pkr: 419, usd: 2 },
+        { id: 3, cat: 'cloud', name: 'iCloud+ 50 GB', spec: '50 GB Apple Cloud', pkr: 200, usd: 1 },
+        { id: 4, cat: 'cloud', name: 'iCloud+ 2 TB', spec: '2 TB Apple Cloud', pkr: 2500, usd: 9 },
+        { id: 5, cat: 'cloud', name: 'Microsoft 365 Basic 100 GB', spec: '100 GB OneDrive', pkr: 549, usd: 2 },
+        { id: 6, cat: 'vps', name: 'VPS 2 GB RAM', spec: '1-2 vCPU, 20-50 GB NVMe', pkr: 1800, usd: 6 },
+        { id: 7, cat: 'vps', name: 'VPS 4 GB RAM', spec: '2 vCPU, 50-80 GB NVMe', pkr: 3200, usd: 12 },
+        { id: 8, cat: 'vps', name: 'VPS 8 GB RAM', spec: '4 vCPU, 80-160 GB NVMe', pkr: 6000, usd: 22 },
+        { id: 9, cat: 'vps', name: 'VPS 16 GB RAM', spec: '4-8 vCPU, 160-320 GB NVMe', pkr: 11000, usd: 40 },
+        { id: 10, cat: 'rdp', name: 'RDP 4 GB RAM', spec: '2 vCPU, 50-80 GB NVMe', pkr: 4500, usd: 16 },
+        { id: 11, cat: 'rdp', name: 'RDP 8 GB RAM', spec: '4 vCPU, 80-160 GB NVMe', pkr: 8000, usd: 29 },
+        { id: 12, cat: 'ps5', name: 'Cloud PS5 Standard', spec: 'Dedicated Remote PS5 Gaming Node', pkr: 9500, usd: 34 }
+      ]
+    };
+
+    let state = JSON.parse(localStorage.getItem('steno_hosts_state')) || DEFAULT_STATE;
+    let activePlan = null;
+    let activeDiscount = 0;
+
+    function save() {
+      localStorage.setItem('steno_hosts_state', JSON.stringify(state));
+      render();
+    }
+
+    function showSection(name) {
+      ['plans', 'status', 'developers', 'admin'].forEach(s => {
+        document.getElementById('section-' + s).classList.toggle('hidden', s !== name);
+      });
+    }
+
+    function toggleCurrency() {
+      state.currency = state.currency === 'PKR' ? 'USD' : 'PKR';
+      save();
+    }
+
+    function setCategory(cat) {
+      state.category = cat;
+      document.querySelectorAll('.cat-btn').forEach(b => {
+        b.classList.toggle('bg-indigo-600', b.dataset.cat === cat);
+        b.classList.toggle('bg-slate-800', b.dataset.cat !== cat);
+      });
+      renderPlans();
+    }
+
+    function fmtPrice(plan) {
+      return state.currency === 'PKR' ? `PKR ${plan.pkr.toLocaleString()}/mo` : `$${plan.usd}/mo`;
+    }
+
+    function renderPlans() {
+      const list = state.category === 'all' ? state.plans : state.plans.filter(p => p.cat === state.category);
+      document.getElementById('plansGrid').innerHTML = list.map(p => `
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 flex flex-col justify-between">
+          <div>
+            <span class="text-xs uppercase font-semibold text-indigo-400">${p.cat}</span>
+            <h3 class="text-lg font-bold mt-1">${p.name}</h3>
+            <p class="text-sm text-slate-400 mt-1">${p.spec}</p>
+            <div class="text-2xl font-extrabold mt-4">${fmtPrice(p)}</div>
+          </div>
+          <div class="flex gap-2 mt-5">
+            <button onclick="openCheckout(${p.id})" class="flex-1 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-sm font-semibold">Order Now</button>
+            <button onclick="removePlan(${p.id})" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-rose-600 text-xs" title="Remove in Admin">Del</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function render() {
+      document.getElementById('currencyBtn').textContent = state.currency;
+      document.getElementById('discordNavLink').href = state.discord;
+      document.getElementById('dailyUsersDisplay').textContent = Number(state.dailyUsers).toLocaleString();
+      document.getElementById('adminDiscord').value = state.discord;
+      document.getElementById('adminDailyUsers').value = state.dailyUsers;
+      renderPlans();
+
+      document.getElementById('statusGrid').innerHTML = state.regions.map(r => `
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 flex items-center justify-between">
+          <span class="font-medium">${r}</span>
+          <span class="text-xs px-2 py-1 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Operational</span>
+        </div>
+      `).join('');
+
+      document.getElementById('developersGrid').innerHTML = state.developers.map(d => `
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+          <div class="font-bold">${d.name}</div>
+          <div class="text-sm text-slate-400">${d.role}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('adminCouponsList').innerHTML = state.coupons.map((c, i) => `
+        <div class="flex items-center justify-between bg-slate-950 px-3 py-2 rounded border border-slate-800">
+          <span><b>${c.code}</b> (-${c.discount}%) ${c.active ? '<span class="text-emerald-400">Active</span>' : '<span class="text-rose-400">Inactive</span>'}</span>
+          <button onclick="toggleCoupon(${i})" class="text-xs text-indigo-400">Toggle</button>
+        </div>
+      `).join('');
+
+      document.getElementById('adminRegionsList').innerHTML = state.regions.map((r, i) => `
+        <span class="px-2 py-1 rounded bg-slate-800 flex items-center gap-1">${r} <button onclick="removeRegion(${i})" class="text-rose-400">&times;</button></span>
+      `).join('');
+
+      document.getElementById('adminPayMethodsList').innerHTML = state.paymentMethods.map((m, i) => `
+        <span class="px-2 py-1 rounded bg-slate-800 flex items-center gap-1">${m} <button onclick="removePayMethod(${i})" class="text-rose-400">&times;</button></span>
+      `).join('');
+
+      document.getElementById('adminDevsList').innerHTML = state.developers.map((d, i) => `
+        <span class="px-3 py-1 rounded bg-slate-800 flex items-center gap-2">${d.name} (${d.role}) <button onclick="removeDev(${i})" class="text-rose-400">&times;</button></span>
+      `).join('');
+    }
+
+    function saveSiteSettings() {
+      state.discord = document.getElementById('adminDiscord').value.trim() || state.discord;
+      state.dailyUsers = Number(document.getElementById('adminDailyUsers').value) || state.dailyUsers;
+      save();
+    }
+
+    function addPlan() {
+      const name = document.getElementById('planName').value.trim();
+      if (!name) return;
+      state.plans.push({
+        id: Date.now(),
+        cat: document.getElementById('planCat').value,
+        name,
+        spec: document.getElementById('planSpec').value.trim() || 'Custom Specs',
+        pkr: Number(document.getElementById('planPkr').value) || 0,
+        usd: Number(document.getElementById('planUsd').value) || 0
+      });
+      document.getElementById('planName').value = '';
+      save();
+    }
+
+    function removePlan(id) {
+      state.plans = state.plans.filter(p => p.id !== id);
+      save();
+    }
+
+    function addCoupon() {
+      const code = document.getElementById('couponCode').value.trim().toUpperCase();
+      if (!code) return;
+      state.coupons.push({
+        code,
+        discount: Number(document.getElementById('couponDiscount').value) || 0,
+        active: true,
+        start: document.getElementById('couponStart').value,
+        end: document.getElementById('couponEnd').value
+      });
+      document.getElementById('couponCode').value = '';
+      save();
+    }
+
+    function toggleCoupon(i) { state.coupons[i].active = !state.coupons[i].active; save(); }
+    function addRegion() {
+      const val = document.getElementById('regionInput').value.trim();
+      if (!val) return;
+      state.regions.push(val);
+      document.getElementById('regionInput').value = '';
+      save();
+    }
+    function removeRegion(i) { state.regions.splice(i, 1); save(); }
+    function addPaymentMethod() {
+      const val = document.getElementById('payMethodInput').value.trim();
+      if (!val) return;
+      state.paymentMethods.push(val);
+      document.getElementById('payMethodInput').value = '';
+      save();
+    }
+    function removePayMethod(i) { state.paymentMethods.splice(i, 1); save(); }
+    function addDeveloper() {
+      const name = document.getElementById('devName').value.trim();
+      const role = document.getElementById('devRole').value.trim() || 'Developer';
+      if (!name) return;
+      state.developers.push({ id: Date.now(), name, role });
+      document.getElementById('devName').value = '';
+      document.getElementById('devRole').value = '';
+      save();
+    }
+    function removeDev(i) { state.developers.splice(i, 1); save(); }
+
+    function openCheckout(id) {
+      activePlan = state.plans.find(p => p.id === id);
+      activeDiscount = 0;
+      document.getElementById('checkoutPlanName').textContent = activePlan.name;
+      document.getElementById('checkoutPrice').textContent = fmtPrice(activePlan);
+      document.getElementById('checkoutMsg').textContent = '';
+      document.getElementById('checkoutModal').classList.remove('hidden');
+    }
+    function closeCheckout() { document.getElementById('checkoutModal').classList.add('hidden'); }
+
+    function applyCoupon() {
+      const code = document.getElementById('checkoutCoupon').value.trim().toUpperCase();
+      const c = state.coupons.find(x => x.code === code && x.active);
+      if (!c) {
+        activeDiscount = 0;
+        document.getElementById('checkoutMsg').textContent = 'Invalid or inactive coupon.';
+        return;
+      }
+      activeDiscount = c.discount;
+      const base = state.currency === 'PKR' ? activePlan.pkr : activePlan.usd;
+      const finalAmt = Math.max(0, base * (1 - activeDiscount / 100));
+      document.getElementById('checkoutPrice').textContent = state.currency === 'PKR' ? `PKR ${finalAmt.toFixed(0)}/mo` : `$${finalAmt.toFixed(2)}/mo`;
+      document.getElementById('checkoutMsg').textContent = `Applied ${c.code} (-${c.discount}%).`;
+    }
+
+    async function payWithPaymento() {
+      const base = state.currency === 'PKR' ? activePlan.pkr : activePlan.usd;
+      const amount = Math.max(1, Number((base * (1 - activeDiscount / 100)).toFixed(2)));
+      try {
+        const res = await fetch('/api/paymento/create', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            fiatAmount: amount,
+            fiatCurrency: state.currency,
+            orderId: `STENO-${Date.now()}`,
+            returnUrl: window.location.href
+          })
+        });
+        const data = await res.json();
+        if (data.redirectUrl) {
+          window.location.href = data.redirectUrl;
+        } else {
+          alert('Checkout error: ' + (data.error || 'Check API keys on server'));
+        }
+      } catch (e) {
+        alert('Could not reach /api/paymento/create');
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>
